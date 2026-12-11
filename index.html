@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWSOJ Weather — Prakiraan Cuaca BMKG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-sunny">
+    <!-- Latar Belakang Animasi Elemen Cuaca -->
+    <div id="weather-backdrop" class="weather-backdrop">
+        <!-- Matahari (Cerah Siang: 05.00 - 17.59) -->
+        <div class="sun-container" id="anim-sun">
+            <div class="sun-rays"></div>
+            <div class="sun-core"></div>
+        </div>
+
+        <!-- Bulan Sabit & Bintang (Malam: 18.00 - 04.59) -->
+        <div class="moon-container" id="anim-moon">
+            <div class="moon-glow"></div>
+            <div class="moon-crescent"></div>
+            <div class="star star-1"></div>
+            <div class="star star-2"></div>
+            <div class="star star-3"></div>
+            <div class="star star-4"></div>
+        </div>
+
+        <!-- Awan (Berawan / Mendung / Hujan) -->
+        <div class="clouds-container" id="anim-clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+
+        <!-- Rintik Hujan (Hujan) -->
+        <div class="rain-container" id="anim-rain"></div>
+    </div>
+
+    <main class="app-wrapper">
+        <!-- Header Bar -->
+        <header class="top-bar">
+            <div class="location-info">
+                <span class="badge-live" id="pipeline-status">
+                    <span class="dot"></span> Pipeline Aktif
+                </span>
+                <h1>Keputih, Sukolilo — Surabaya</h1>
+                <p class="subtitle" id="last-updated">Memuat data cuaca BMKG...</p>
+            </div>
+            <div class="header-actions">
+                <a href="cuaca_terbaru.csv" class="btn-download" download>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Unduh CSV
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Card: Cuaca Saat Ini -->
+        <section class="hero-card glass-panel">
+            <div class="hero-left">
+                <div class="weather-visual" id="hero-icon">☀️</div>
+                <div class="temp-display">
+                    <span id="current-temp">--</span><span class="degree">°C</span>
+                </div>
+                <div class="condition-text">
+                    <h2 id="current-condition">Memuat...</h2>
+                    <p id="current-time">Waktu Prakiraan: --</p>
+                </div>
+            </div>
+
+            <div class="hero-metrics">
+                <div class="metric-box">
+                    <span class="metric-label">Kelembapan</span>
+                    <span class="metric-value" id="current-humidity">--%</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Kec. Angin</span>
+                    <span class="metric-value" id="current-wind">-- km/j</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Rata-rata Suhu</span>
+                    <span class="metric-value" id="avg-temp">-- °C</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Suhu Tertinggi</span>
+                    <span class="metric-value" id="max-temp">-- °C</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prakiraan Per 3 Jam (Horizontal Scroll Cards) -->
+        <section class="forecast-section glass-panel">
+            <div class="section-header">
+                <h3>Prakiraan Cuaca Per 3 Jam</h3>
+                <span class="hint-text">Klik kartu untuk melihat detail & simulasi siang/malam</span>
+            </div>
+            <div class="hourly-cards" id="hourly-list">
+                <!-- Diisi otomatis oleh script.js dari cuaca_terbaru.csv -->
+            </div>
+        </section>
+
+        <!-- Tabel Lengkap Dataset CSV -->
+        <section class="table-section glass-panel">
+            <div class="section-header">
+                <h3>Dataset Hasil Pipeline (cuaca_terbaru.csv)</h3>
+                <span class="record-count" id="record-count">0 Data</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu Lokal</th>
+                            <th>Suhu (°C)</th>
+                            <th>Kelembapan (%)</th>
+                            <th>Kondisi Cuaca</th>
+                            <th>Kecepatan Angin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weather-table-body">
+                        <!-- Diisi otomatis oleh script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Sumber Data: API Terbuka BMKG (adm4: 35.78.09.1001) &bull; Automated Bash Pipeline &bull; Apache2 (/var/www/pawsoj)</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
