@@ -1,0 +1,9 @@
+#!/bin/bash
+
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+if [ "$CURRENT_BRANCH" = "main" ]; then
+    echo "[GIT HOOK] Pembaruan terdeteksi di branch main. Menjalankan ulang pipeline..."
+    /opt/pipeline_cuaca/scripts/run_pipeline.sh
+    echo "[GIT HOOK] Auto-deploy ke /var/www/pawsoj selesai!"
+fi
